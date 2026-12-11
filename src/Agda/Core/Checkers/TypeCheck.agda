@@ -60,7 +60,7 @@ tcmGetConstructor {d = d} c = do
 {-# COMPILE AGDA2HS tcmGetConstructor #-}
 
 inferVar : ∀ Γ (x : NameIn α) → TCM (Σ[ t ∈ Type α ] Γ ⊢ TVar x ∶ t)
-inferVar ctx x = return $ _ , TyTVar
+inferVar ctx x = return (_ , TyTVar)
 {-# COMPILE AGDA2HS inferVar #-}
 
 inferSort : (Γ : Context α) (t : Term α) → TCM (Σ[ s ∈ Sort α ] Γ ⊢ t ∶ sortType s)
@@ -140,18 +140,18 @@ inferPi ctx x (El su u) (El sv v) = do
   tu <- checkType ctx u (sortType su)
   tv <- checkType (ctx , x ∶ El su u) v (sortType sv)
   let spi = piSort su sv
-  return $ sortType spi , TyPi tu tv
+  return (sortType spi , TyPi tu tv)
 {-# COMPILE AGDA2HS inferPi #-}
 
 inferTySort : ∀ Γ (s : Sort α) → TCM (Σ[ ty ∈ Type α ] Γ ⊢ TSort s ∶ ty)
-inferTySort ctx (STyp x) = return $ sortType (sucSort (STyp x)) , TyType
+inferTySort ctx (STyp x) = return (sortType (sucSort (STyp x)) , TyType)
 {-# COMPILE AGDA2HS inferTySort #-}
 
 inferDef : ∀ Γ (f : NameIn defScope)
          → TCM (Σ[ ty ∈ Type α ] Γ ⊢ TDef f ∶ ty)
 inferDef ctx f = do
   ty ⟨ eq ⟩ ← tcmGetType f
-  return $ ty , tyDef' ty eq
+  return (ty , tyDef' ty eq)
 {-# COMPILE AGDA2HS inferDef #-}
 
 checkTermS : ∀ {@0 α rβ} Γ (t : Telescope α rβ) (s : TermS α rβ) → TCM (Γ ⊢ˢ s ∶ t)
@@ -366,6 +366,6 @@ inferSort ctx t = do
   st , dt ← inferType ctx t
   s ⟨ rp ⟩ ← reduceToSort r (unType st) "couldn't reduce a term to a sort"
   let cp = CRedL rp CRefl
-  return $ s , TyConv dt cp
+  return (s , TyConv dt cp)
 
 {-# COMPILE AGDA2HS inferSort #-}
