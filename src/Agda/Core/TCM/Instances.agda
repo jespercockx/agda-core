@@ -39,6 +39,7 @@ instance
 instance
   iApplicativeTCM : Applicative TCM
   iApplicativeTCM .pure  = pureTCM
+  iApplicativeTCM .liftA2 = liftA2TCM
   iApplicativeTCM ._<*>_ = liftA2TCM id
   iApplicativeTCM ._<*_  = liftA2TCM (λ z _ → z)
   iApplicativeTCM ._*>_  = liftA2TCM (λ _ z → z)

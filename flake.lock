@@ -1,7 +1,25 @@
 {
   "nodes": {
+    "agda": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794552819,
+        "narHash": "sha256-0zXyUgcd85II5BkeqQuU40ERd4AgbE9Dhzmyg0uY7Iw=",
+        "owner": "agda",
+        "repo": "agda",
+        "rev": "da046d6903b7f587f5add669650e52f378f57834",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agda",
+        "ref": "v2.9.0",
+        "repo": "agda",
+        "type": "github"
+      }
+    },
     "agda2hs": {
       "inputs": {
+        "agda": "agda",
         "flake-utils": [
           "flake-utils"
         ],
@@ -10,16 +28,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1757086409,
-        "narHash": "sha256-ZhemGUY6V0cplSwDAXkny+s6yQWKDDShTiUotIDhTXY=",
+        "lastModified": 1796391658,
+        "narHash": "sha256-zEQ3vKIx9U3u3KMPIfinEPGqig1+H64uCM1Zv5hOyUM=",
         "owner": "agda",
         "repo": "agda2hs",
-        "rev": "abc5e129424a42cebf9730c35401a8823667b595",
+        "rev": "2f4c14a803cfb494b388f8e89a53a61262611e8a",
         "type": "github"
       },
       "original": {
         "owner": "agda",
-        "ref": "stable",
+        "ref": "v1.5",
         "repo": "agda2hs",
         "type": "github"
       }
@@ -44,11 +62,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1762286042,
-        "narHash": "sha256-OD5HsZ+sN7VvNucbrjiCz7CHF5zf9gP51YVJvPwYIH8=",
+        "lastModified": 1794495034,
+        "narHash": "sha256-E0hYoioqUtM2XmPPvYYpJgdADF5AW9oOoPSEiM9dTHQ=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "12c1f0253aa9a54fdf8ec8aecaafada64a111e24",
+        "rev": "2074cc672349f14240fb7ea90d509e0b643e9dd4",
         "type": "github"
       },
       "original": {
@@ -79,15 +97,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1776246542,
-        "narHash": "sha256-9Z4l3Rb4/LUZEiYqeRhZXJCE7LbSTBcR7H/Dij1tqNI=",
+        "lastModified": 1796918276,
+        "narHash": "sha256-blOczOSM0p3IXvxCNA7GF8jQohW64me71iI6Vp1/ElA=",
         "owner": "jespercockx",
         "repo": "scope",
-        "rev": "e12c62a932d649cd452d99a67a18f39f179aa1d2",
+        "rev": "13a250d5f809ad46a4c8debee4a5026e6a083837",
         "type": "github"
       },
       "original": {
         "owner": "jespercockx",
+        "ref": "agda2hs-1.5",
         "repo": "scope",
         "type": "github"
       }

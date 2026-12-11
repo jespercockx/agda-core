@@ -1,16 +1,15 @@
 module Agda.Core.Prelude where
 
 open import Haskell.Prelude as Prelude public
-  hiding (All; coerce; _,_,_; a; b; c; d; e; f; m; s; t)
-  renaming (Type to Set; _,_ to infixr 5 _,_)
+  hiding (All; coerce; Type; _,_,_; a; b; c; d; e; f; m; s; t)
 
 open import Haskell.Extra.Dec public
 open import Haskell.Extra.Erase public
 open import Haskell.Extra.Refinement public
 
 open import Haskell.Law.Eq public
-open import Haskell.Law.Equality public
-  renaming (subst to transport)
+open import Haskell.Law.Equality public hiding (subst)
+open import Haskell.Law.Equality using (subst)
 open import Haskell.Law.Monoid public
 open import Haskell.Law.Semigroup.Def public
 
@@ -18,6 +17,11 @@ open import Utils.Either public
 
 private variable
   a b c : Set
+
+-- agda2hs 1.5 no longer supports renaming on public imports, so 'transport'
+-- (previously a renaming of 'subst') is defined as an alias instead.
+transport : ∀ {A : Set} (P : A → Set) {x y : A} → x ≡ y → P x → P y
+transport = subst
 
 -- we have 3 kinds of dependent pairs available,
 -- encoding (x : a) (y : p x)
@@ -33,6 +37,10 @@ record Σ (a : Set) (b : @0 a → Set) : Set where
     snd : b fst
 open Σ public
 {-# COMPILE AGDA2HS Σ tuple #-}
+
+-- Use the same (lack of) fixity as the tuple constructor from Haskell.Prelude,
+-- so that the two overloaded '_,_' names do not yield an ambiguous grammar.
+infix -1 _,_
 
 -- we provide a shorthand syntax for all 3
 ------------------------------------------
