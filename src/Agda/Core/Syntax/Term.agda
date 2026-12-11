@@ -6,7 +6,7 @@ module Agda.Core.Syntax.Term
   {{@0 globals : Agda.Core.GlobalScope.Globals}}
   where
 
-open Agda.Core.GlobalScope using (Globals) public
+open import Agda.Core.GlobalScope using (Globals) public
 private open module @0 G = Globals globals
 
 private variable
